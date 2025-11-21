@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact Us - Qodebyte Digital Solutions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+
+<!-- AOS CSS -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0653f9",
+            "background-light": "#f5f6f8",
+            "background-dark": "#0f1523",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+    }
+
+    /* larger circular logos in header/footer */
+    #site-logo, #site-logo-mobile, #footer-logo {
+      height: 56px;
+      width: 56px;
+      object-fit: cover;
+      display: inline-block;
+      margin-right: 12px;
+      border-radius: 9999px;
+      background: transparent;
+      padding: 2px;
+    }
+
+    /* small AOS smoothing override so Tailwind and AOS blend nicely */
+    [data-aos] { opacity: 0; transition-property: opacity, transform; }
+    [data-aos].aos-animate { opacity: 1; }
+  </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-[#333333] dark:text-gray-200">
+<div class="relative flex min-h-screen w-full flex-col">
+
+  <!-- ===== HEADER (landing-style, responsive, logo placeholders + mobile panel) ===== -->
+  <header class="sticky top-0 z-50 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-sm border-b border-gray-100 dark:border-gray-800">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-4">
+        <div class="flex items-center gap-4">
+          <!-- Logo placeholder: replace src with your real logo -->
+         <img id="site-logo" src="images/logo.PNG" alt="Qodebyte" style="height:48px;width:auto;object-fit:contain" onerror="this.style.display='none'"/>
+
+          <!-- fallback icon kept for safety -->
+          <div class="size-8 text-primary" aria-hidden="true" style="display:none;">
+            <!-- optional svg fallback -->
+          </div>
+          <div>
+            <h2 class="text-lg font-bold">Qodebyte</h2>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Digital Solutions</p>
+          </div>
+        </div>
+
+        <!-- Desktop nav + CTA -->
+        <div class="hidden lg:flex items-center gap-8">
+          <nav class="flex items-center gap-6">
+            <a class="text-sm font-medium text-[#333333] dark:text-gray-200 hover:text-primary" href="/index.html">Home</a>
+            <a class="text-sm font-medium text-[#333333] dark:text-gray-200 hover:text-primary" href="/about.html">About</a>
+            <a class="text-sm font-medium text-[#333333] dark:text-gray-200 hover:text-primary" href="/service.html">Services</a>
+            <a class="text-sm font-bold text-primary" href="/contact.html">Contact</a>
+          </nav>
+          <a class="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-white font-bold text-sm" href="/contact.html">Get a Quote</a>
+        </div>
+
+        <!-- Mobile menu button -->
+        <div class="lg:hidden">
+          <button id="mobile-menu-btn" aria-label="Open menu" class="p-2">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile panel -->
+    <div id="mobile-panel" class="hidden border-t border-gray-200 dark:border-gray-800 bg-background-light/95 dark:bg-background-dark/95">
+      <div class="max-w-7xl mx-auto px-4 py-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <img id="site-logo-mobile" src="images/logo.PNG" alt="Qodebyte logo mobile" class="h-10 w-10 rounded-full object-cover" onerror="this.style.display='none'"/>
+            <h3 class="font-bold text-[#0A2463] dark:text-white">Qodebyte</h3>
+          </div>
+          <button id="mobile-close" aria-label="Close menu" class="p-2 rounded-md">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <nav class="mt-4 flex flex-col gap-3">
+          <a class="py-2 px-3 rounded-md hover:bg-primary/5" href="/index.html">Home</a>
+          <a class="py-2 px-3 rounded-md hover:bg-primary/5" href="/service.html">Services</a>
+          <a class="py-2 px-3 rounded-md hover:bg-primary/5" href="/about.html">About</a>
+          <a class="py-2 px-3 rounded-md hover:bg-primary/5" href="/contact.html">Contact</a>
+          <div class="mt-3">
+            <a class="w-full block text-center rounded-lg bg-primary text-white px-4 py-2 font-bold" href="/contact.html">Get a Quote</a>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <!-- ===== end header ===== -->
+
+  <main class="flex-grow">
+    <!-- Hero (AOS applied) -->
+    <section class="w-full py-20 lg:py-32" data-aos="fade-up" data-aos-delay="80">
+      <div class="container mx-auto px-4">
+        <div class="flex min-h-[400px] flex-col gap-6 items-center justify-center text-center p-4 rounded-xl"
+             style='background-image: linear-gradient(rgba(10, 36, 99, 0.8) 0%, rgba(10, 36, 99, 0.9) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuD1qVni-sWL-RqzY3xsT-JW0wRwlvq4-5k_pahm2tpx8fw8Ha-h_KDh0rSOedEq8TnlAwX7HgB1tlFphjBkkd6kOR8ydedT4CS57DbN5jFJJTohAeM9XKcGzaO4IfWBbP4TRXnXUwtth9GIdNovK9-4n7Od7E208OPZRL8XfJl4ZgmvWAE4KY45G_JRaERtuCJucI5pElV_SmqibRSWmuSBhwiBatgZ1_WJlZGC49RR7Sf-aO98jHj8t8cRxwBtaPZ47imOE6NFui_n"); background-size: cover; background-position: center;'>
+          <div class="flex flex-col gap-2">
+            <h1 class="text-white text-4xl font-black leading-tight tracking-[-0.033em] md:text-6xl">
+              Get in Touch
+            </h1>
+            <h2 class="text-white text-lg font-normal leading-normal md:text-xl">We're here to help you succeed.</h2>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact form + other connections -->
+    <section class="w-full pb-20 lg:pb-32">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
+          <!-- Form (AOS) -->
+          <div class="lg:col-span-3 bg-white dark:bg-gray-800 p-8 rounded-xl border border-gray-200 dark:border-gray-700" data-aos="fade-right" data-aos-delay="120">
+            <h2 class="text-[#0A2463] dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] pb-6">Send us a Message</h2>
+            <form class="grid grid-cols-1 sm:grid-cols-2 gap-6" aria-label="Contact form">
+              <div class="sm:col-span-2">
+                <label class="flex flex-col w-full">
+                  <p class="text-base font-medium leading-normal pb-2 text-[#333333] dark:text-gray-200">Full Name</p>
+                  <input class="form-input flex w-full resize-none overflow-hidden rounded-lg text-[#333333] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-[#E0E0E0] dark:border-gray-600 bg-background-light dark:bg-background-dark h-12 placeholder:text-gray-400 p-3 text-base font-normal leading-normal" placeholder="Enter your full name" type="text" value=""/>
+                </label>
+              </div>
+
+              <div>
+                <label class="flex flex-col w-full">
+                  <p class="text-base font-medium leading-normal pb-2 text-[#333333] dark:text-gray-200">Email Address</p>
+                  <input class="form-input flex w-full resize-none overflow-hidden rounded-lg text-[#333333] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-[#E0E0E0] dark:border-gray-600 bg-background-light dark:bg-background-dark h-12 placeholder:text-gray-400 p-3 text-base font-normal leading-normal" placeholder="you@example.com" type="email" value=""/>
+                </label>
+              </div>
+
+              <div>
+                <label class="flex flex-col w-full">
+                  <p class="text-base font-medium leading-normal pb-2 text-[#333333] dark:text-gray-200">Phone Number (Optional)</p>
+                  <input class="form-input flex w-full resize-none overflow-hidden rounded-lg text-[#333333] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-[#E0E0E0] dark:border-gray-600 bg-background-light dark:bg-background-dark h-12 placeholder:text-gray-400 p-3 text-base font-normal leading-normal" placeholder="Enter your phone number" type="tel" value=""/>
+                </label>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label class="flex flex-col w-full">
+                  <p class="text-base font-medium leading-normal pb-2 text-[#333333] dark:text-gray-200">Service Interested In</p>
+                  <select class="form-select flex w-full resize-none overflow-hidden rounded-lg text-[#333333] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-[#E0E0E0] dark:border-gray-600 bg-background-light dark:bg-background-dark h-12 p-3 text-base font-normal leading-normal">
+                    <option>Web Design</option>
+                    <option>SEO Services</option>
+                    <option>Digital Marketing</option>
+                    <option>Custom Software</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label class="flex flex-col w-full">
+                  <p class="text-base font-medium leading-normal pb-2 text-[#333333] dark:text-gray-200">Your Message</p>
+                  <textarea class="form-textarea flex w-full resize-y min-h-32 overflow-hidden rounded-lg text-[#333333] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-[#E0E0E0] dark:border-gray-600 bg-background-light dark:bg-background-dark placeholder:text-gray-400 p-3 text-base font-normal leading-normal" placeholder="Tell us how we can help..."></textarea>
+                </label>
+              </div>
+
+              <div class="sm:col-span-2">
+                <button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-opacity-90 transition-colors">
+                  <span class="truncate">Submit Inquiry</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Aside (AOS) -->
+          <div class="lg:col-span-2" data-aos="fade-left" data-aos-delay="140">
+            <h2 class="text-[#0A2463] dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] pb-6">Other Ways to Connect</h2>
+            <div class="space-y-6">
+              <div class="flex items-start gap-4" data-aos="fade-up" data-aos-delay="20">
+                <div class="flex-shrink-0 size-10 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center">
+                  <span class="material-symbols-outlined text-primary">call</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-[#0A2463] dark:text-white">Phone</h3>
+                  <p class="text-sm text-[#333333] dark:text-gray-300">+1 (555) 123-4567</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4" data-aos="fade-up" data-aos-delay="40">
+                <div class="flex-shrink-0 size-10 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center">
+                  <span class="material-symbols-outlined text-primary">mail</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-[#0A2463] dark:text-white">Email</h3>
+                  <p class="text-sm text-[#333333] dark:text-gray-300">hello@qodebyte.com</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4" data-aos="fade-up" data-aos-delay="60">
+                <div class="flex-shrink-0 size-10 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center">
+                  <span class="material-symbols-outlined text-primary">chat</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-[#0A2463] dark:text-white">WhatsApp</h3>
+                  <p class="text-sm text-[#333333] dark:text-gray-300">+1 (555) 123-4568</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4" data-aos="fade-up" data-aos-delay="80">
+                <div class="flex-shrink-0 size-10 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center">
+                  <span class="material-symbols-outlined text-primary">location_on</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-[#0A2463] dark:text-white">Office Address</h3>
+                  <p class="text-sm text-[#333333] dark:text-gray-300">123 Digital Avenue, Suite 100, Tech City, USA</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="flex-shrink-0 size-10 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center">
+                  <span class="material-symbols-outlined text-primary">schedule</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-[#0A2463] dark:text-white">Business Hours</h3>
+                  <p class="text-sm text-[#333333] dark:text-gray-300">Monday - Friday, 9:00 AM - 6:00 PM</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map (AOS) -->
+        <div class="mt-16 lg:mt-24" data-aos="zoom-in" data-aos-delay="160">
+          <div class="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700">
+            <iframe allowfullscreen class="w-full" height="450" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.219523232815!2d-73.98824792341996!3d40.7571348344238!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6532533%3A0x4a1819e078977158!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1701198510255!5m2!1sen!2sus"
+              style="border:0;"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER (landing-style, with larger circular footer logo) ===== -->
+  <footer class="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800" data-aos="fade-up" data-aos-delay="40">
+    <div class="max-w-7xl mx-auto px-4 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-8">
+        <div class="md:col-span-4 lg:col-span-2">
+          <div class="flex items-center gap-4 text-primary mb-4">
+            <img id="footer-logo" src="images/logo.PNG" alt="Qodebyte logo" onerror="this.style.display='none'"/>
+            <div>
+              <h2 class="text-lg font-bold">Qodebyte</h2>
+              <p class="text-sm text-gray-600 dark:text-gray-400">Your trusted partner for innovative digital solutions.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-1">
+          <h3 class="font-bold text-[#0A2463] dark:text-white mb-4">Company</h3>
+          <ul class="space-y-3">
+            <li><a class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary" href="#">About Us</a></li>
+            <li><a class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary" href="#">Careers</a></li>
+            <li><a class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary" href="#">Blog</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-1">
+          <h3 class="font-bold text-[#0A2463] dark:text-white mb-4">Services</h3>
+          <ul class="space-y-3">
+            <li><a class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary" href="#">Web Design</a></li>
+            <li><a class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary" href="#">SEO Services</a></li>
+            <li><a class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary" href="#">Digital Marketing</a></li>
+            <li><a class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary" href="#">Custom Software</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h3 class="font-bold text-[#0A2463] dark:text-white mb-4">Connect With Us</h3>
+          <div class="space-y-3">
+            <p class="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2"><span class="material-symbols-outlined text-base">mail</span> hello@qodebyte.com</p>
+            <p class="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2"><span class="material-symbols-outlined text-base">call</span> +1 (555) 123-4567</p>
+            <p class="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2"><span class="material-symbols-outlined text-base">location_on</span> 123 Digital Avenue, Tech City, USA</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 border-t border-gray-200 dark:border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-sm text-gray-500 dark:text-gray-400">© 2024 Qodebyte Digital Solutions. All rights reserved.</p>
+        <div class="flex space-x-4">
+          <a class="text-gray-500 dark:text-gray-400 hover:text-primary" href="#"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22.46,6C21.69,6.35 20.86,6.58 20,6.69C20.88,6.16 21.56,5.32 21.88,4.31C21.05,4.81 20.13,5.16 19.16,5.36C18.37,4.5 17.26,4 16,4C13.65,4 11.73,5.92 11.73,8.29C11.73,8.63 11.77,8.96 11.84,9.27C8.28,9.09 5.11,7.38 2.9,4.79C2.53,5.42 2.33,6.16 2.33,6.94C2.33,8.43 3.11,9.75 4.26,10.54C3.54,10.52 2.87,10.31 2.3,10V10.05C2.3,12.27 3.81,14.12 5.88,14.54C5.53,14.63 5.16,14.68 4.78,14.68C4.52,14.68 4.27,14.66 4.03,14.61C4.6,16.45 6.25,17.78 8.25,17.82C6.75,18.99 4.88,19.67 2.83,19.67C2.47,19.67 2.12,19.65 1.77,19.61C3.8,20.94 6.28,21.75 8.96,21.75C16.69,21.75 20.38,15.5 20.38,10.05C20.38,9.82 20.37,9.6 20.36,9.37C21.17,8.81 21.88,8.11 22.46,7.29V6Z"></path></svg></a>
+          <a class="text-gray-500 dark:text-gray-400 hover:text-primary" href="#"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19,3H5C3.89,3 3,3.89 3,5V19C3,20.1 3.9,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.89 20.1,3 19,3M8.5,18H5.5V9H8.5V18M6.94,7.66C6.09,7.66 5.39,6.96 5.39,6.11C5.39,5.26 6.09,4.56 6.94,4.56C7.79,4.56 8.5,5.26 8.5,6.11C8.5,6.96 7.79,7.66 6.94,7.66M18,18H15V13.37C15,10.04 14.5,9.5 13.29,9.5C11.5,9.5 11,10.5 11,13.12V18H8V9H10.94V10.36H11C11.43,9.53 12.65,9 14.28,9C17.31,9 18,11.12 18,12.83V18Z"></path></svg></a>
+          <a class="text-gray-500 dark:text-gray-400 hover:text-primary" href="#"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12,2.04C6.5,2.04 2,6.53 2,12.06C2,17.06 5.66,21.21 10.44,21.96V14.96H7.9V12.06H10.44V9.85C10.44,7.32 11.93,5.96 14.22,5.96C15.31,5.96 16.45,6.15 16.45,6.15V8.62H15.19C13.95,8.62 13.56,9.39 13.56,10.18V12.06H16.34L15.89,14.96H13.56V21.96C18.34,21.21 22,17.06 22,12.06C22,6.53 17.5,2.04 12,2.04Z"></path></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- ===== end footer ===== -->
+
+</div>
+
+<!-- AOS JS + small helpers (mobile toggle + hide logo fallback) -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  // Mobile menu toggle
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobilePanel = document.getElementById('mobile-panel');
+  const mobileClose = document.getElementById('mobile-close');
+  if (mobileBtn) mobileBtn.addEventListener('click', () => { mobilePanel.classList.toggle('hidden'); });
+  if (mobileClose) mobileClose.addEventListener('click', () => { mobilePanel.classList.add('hidden'); });
+
+  // Hide logo images if they fail (extra safety)
+  function hideIfBroken(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('error', () => { el.style.display = 'none'; });
+    if (el.complete && el.naturalWidth === 0) el.style.display = 'none';
+  }
+  hideIfBroken('site-logo');
+  hideIfBroken('site-logo-mobile');
+  hideIfBroken('footer-logo');
+
+  // Init AOS
+  AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, mirror: false });
+</script>
+</body></html>
